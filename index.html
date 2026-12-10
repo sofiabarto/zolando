@@ -47,6 +47,106 @@
       flex: 0 0 auto;
     }
 
+    .site-footer {
+      background-color: #f1f1f1;
+    }
+
+    .site-footer h2 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .footer-logo-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      min-width: 4.5rem;
+      min-height: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid #dedede;
+      border-radius: 0.35rem;
+      background: #fff;
+      color: #202020;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .footer-logo small {
+      display: block;
+      font-size: 0.45rem;
+    }
+
+    .footer-logo-dhl {
+      flex-direction: column;
+      border-color: #ffcc00;
+      background: #ffcc00;
+      color: #d40511;
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .footer-logo-sda {
+      color: #1768a7;
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .footer-logo-poste,
+    .footer-logo-postepay {
+      border-color: #ffdc00;
+      background: #ffdc00;
+      color: #0756a5;
+    }
+
+    .footer-logo-amex {
+      border-color: #0876a9;
+      background: #0876a9;
+      color: #fff;
+    }
+
+    .footer-logo-klarna {
+      border-color: #ffb3c7;
+      background: #ffb3c7;
+    }
+
+    .footer-logo-apple {
+      border-color: #222;
+      color: #111;
+    }
+
+    .footer-payment-logos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+      gap: 0.5rem;
+    }
+
     .care-composition-dialog {
       max-width: 64rem;
     }
@@ -156,11 +256,13 @@
 
     @media (min-width: 1200px) {
       .navbar-categories {
-        column-gap: 0.5rem;
+        column-gap: 0.75rem;
       }
 
-      .nav-section-start {
-        margin-left: 1.5rem;
+      .navbar-discovery {
+        column-gap: 0.75rem;
+        margin-right: auto;
+        margin-left: 3rem;
       }
     }
 
@@ -216,7 +318,7 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav me-auto navbar-categories">
+        <ul class="navbar-nav navbar-categories">
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Donna</a>
             <ul class="dropdown-menu">
@@ -252,24 +354,15 @@
 
           <li class="nav-item"><a class="nav-link" href="#">Marchi</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Carte regalo</a></li>
+        </ul>
 
-          <li class="nav-item dropdown nav-section-start">
+        <ul class="navbar-nav navbar-discovery">
+          <li class="nav-item"><a class="nav-link" href="#">Chi siamo</a></li>
+          <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Scopri</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">Chi siamo</a></li>
               <li><a class="dropdown-item" href="#">Lavora con noi</a></li>
               <li><a class="dropdown-item" href="#">Sostenibilità</a></li>
-            </ul>
-          </li>
-
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Aiuto</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">Domande frequenti</a></li>
-              <li><a class="dropdown-item" href="#">Come fare un reso</a></li>
-              <li><a class="dropdown-item" href="#">Spedizioni</a></li>
-              <li><a class="dropdown-item" href="#">Metodi di pagamento</a></li>
-              <li><a class="dropdown-item" href="#">Contatti</a></li>
             </ul>
           </li>
         </ul>
@@ -478,6 +571,46 @@
     </div>
 
   </div>
+
+  <footer class="site-footer mt-5 py-5">
+    <div class="container">
+      <div class="row g-4">
+        <section class="col-12 col-md-4" aria-labelledby="footer-help-title">
+          <h2 id="footer-help-title">Aiuto</h2>
+          <ul class="footer-links">
+            <li><a href="#">Domande frequenti</a></li>
+            <li><a href="#">Come fare un reso</a></li>
+            <li><a href="#">Contatti</a></li>
+          </ul>
+        </section>
+        <section class="col-12 col-md-4" aria-labelledby="footer-shipping-title">
+          <h2 id="footer-shipping-title">Spedizioni</h2>
+          <div class="footer-logo-list" aria-label="Corrieri">
+            <span class="footer-logo footer-logo-dhl" role="img" aria-label="DHL Express">DHL<small>EXPRESS</small></span>
+            <span class="footer-logo footer-logo-sda" role="img" aria-label="SDA Express Courier">SDA</span>
+            <span class="footer-logo footer-logo-poste" role="img" aria-label="Poste Italiane">Poste Italiane</span>
+          </div>
+        </section>
+        <section class="col-12 col-md-4" aria-labelledby="footer-payment-title">
+          <h2 id="footer-payment-title">Metodi di pagamento</h2>
+          <div class="footer-payment-logos" aria-label="Metodi di pagamento accettati">
+            <span class="footer-logo" role="img" aria-label="Mastercard">Mastercard</span>
+            <span class="footer-logo" role="img" aria-label="Maestro">Maestro</span>
+            <span class="footer-logo" role="img" aria-label="Visa">VISA</span>
+            <span class="footer-logo footer-logo-amex" role="img" aria-label="American Express">AMEX</span>
+            <span class="footer-logo" role="img" aria-label="Nexi">nexi</span>
+            <span class="footer-logo footer-logo-postepay" role="img" aria-label="Postepay">Postepay</span>
+            <span class="footer-logo" role="img" aria-label="Discover">DISCOVER</span>
+            <span class="footer-logo" role="img" aria-label="Diners Club">Diners Club</span>
+            <span class="footer-logo" role="img" aria-label="Visa Electron">VISA Electron</span>
+            <span class="footer-logo" role="img" aria-label="PayPal">PayPal</span>
+            <span class="footer-logo footer-logo-klarna" role="img" aria-label="Klarna">Klarna.</span>
+            <span class="footer-logo footer-logo-apple" role="img" aria-label="Apple Pay">Apple Pay</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </footer>
 
   <div class="modal fade" id="care-composition-modal" tabindex="-1" aria-labelledby="care-composition-modal-title" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered care-composition-dialog">
