@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esercitazione · Scheda prodotto</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <style>
+    .nav-icon-link {
+      display: inline-flex;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+    }
+
+    .nav-icon-link svg {
+      width: 1.65rem;
+      height: 1.65rem;
+    }
+
+    .nav-icon-link.dropdown-toggle::after {
+      display: none;
+    }
+
+    .fleece-still {
+      display: block;
+      width: 100%;
+      height: 15rem;
+      object-fit: cover;
+    }
+
+    .fleece-wash-icon {
+      width: 2.25rem;
+      height: 2rem;
+      flex: 0 0 auto;
+    }
+
+    .care-composition-dialog {
+      max-width: 56rem;
+    }
+
+    .care-composition-content {
+      position: relative;
+      min-height: min(38rem, calc(100vh - 2rem));
+      border: 0;
+      border-radius: 2.5rem;
+      background: #fff;
+    }
+
+    .care-composition-body {
+      padding: 1.5rem;
+    }
+
+    .care-composition-photo {
+      height: min(35rem, calc(100vh - 5rem));
+      min-height: 24rem;
+      border-radius: 1.75rem;
+      background-color: #101010;
+      background-image: url("pile-dettaglio.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .care-composition-info {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      padding: 4.25rem 0.75rem 0.75rem;
+    }
+
+    .care-composition-info h2 {
+      margin-bottom: 2rem;
+    }
+
+    .care-composition-close {
+      position: absolute;
+      z-index: 1;
+      top: 1.5rem;
+      right: 1.5rem;
+    }
+
+    .modal-backdrop.show {
+      background-color: rgba(255, 255, 255, 0.28);
+      opacity: 1;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    @media (min-width: 1200px) {
+      .navbar-categories {
+        column-gap: 0.5rem;
+      }
+
+      .nav-section-start {
+        margin-left: 1.5rem;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .care-composition-content {
+        min-height: 0;
+        max-height: calc(100vh - 1rem);
+        overflow-y: auto;
+        border-radius: 1.5rem;
+      }
+
+      .care-composition-body {
+        padding: 1rem;
+      }
+
+      .care-composition-photo {
+        height: 16rem;
+        min-height: 16rem;
+      }
+
+      .care-composition-info {
+        height: auto;
+        padding: 4rem 0.25rem 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-xl bg-secondary-subtle">
+    <div class="container">
+      <span class="navbar-brand">zolando</span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Apri il menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto navbar-categories">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Donna</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Novità</a></li>
+              <li><a class="dropdown-item" href="#">Saldi</a></li>
+              <li><a class="dropdown-item" href="#">Felpe</a></li>
+              <li><a class="dropdown-item" href="#">Giacche</a></li>
+              <li><a class="dropdown-item" href="#">Pantaloni</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Uomo</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Novità</a></li>
+              <li><a class="dropdown-item" href="#">Saldi</a></li>
+              <li><a class="dropdown-item" href="#">Felpe</a></li>
+              <li><a class="dropdown-item" href="#">Giacche</a></li>
+              <li><a class="dropdown-item" href="#">Pantaloni</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Bambini</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Novità</a></li>
+              <li><a class="dropdown-item" href="#">Saldi</a></li>
+              <li><a class="dropdown-item" href="#">Felpe</a></li>
+              <li><a class="dropdown-item" href="#">Giacche</a></li>
+              <li><a class="dropdown-item" href="#">Pantaloni</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="#">Marchi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Carte regalo</a></li>
+
+          <li class="nav-item dropdown nav-section-start">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Scopri</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Chi siamo</a></li>
+              <li><a class="dropdown-item" href="#">Lavora con noi</a></li>
+              <li><a class="dropdown-item" href="#">Sostenibilità</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Aiuto</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Domande frequenti</a></li>
+              <li><a class="dropdown-item" href="#">Come fare un reso</a></li>
+              <li><a class="dropdown-item" href="#">Spedizioni</a></li>
+              <li><a class="dropdown-item" href="#">Metodi di pagamento</a></li>
+              <li><a class="dropdown-item" href="#">Contatti</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav align-items-xl-center gap-xl-1">
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-icon-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false">
+              <svg aria-hidden="true"><use href="#icona-account"/></svg>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-xl-end">
+              <li><a class="dropdown-item" href="#">Dati personali</a></li>
+              <li><a class="dropdown-item" href="#">I miei ordini</a></li>
+              <li><a class="dropdown-item" href="#">Traccia il mio ordine</a></li>
+              <li><a class="dropdown-item" href="#">I miei resi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-icon-link" href="#" aria-label="Lista dei desideri">
+              <svg aria-hidden="true"><use href="#icona-cuore"/></svg>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-icon-link" href="#" aria-label="Carrello">
+              <svg aria-hidden="true"><use href="#icona-carrello"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+
+    <!-- Hero -->
+    <header class="bg-body-tertiary rounded-3 p-4 mb-4">
+      <p class="text-secondary mb-1">Maglia in pile</p>
+      <h1 class="h2">Nike ACG · WOLF TREE - Felpa in pile</h1>
+      <p class="mb-0">Colore: black/anthracite/summit white</p>
+    </header>
+
+    <!-- Contenuto e sidebar -->
+    <div class="row g-4 mb-4">
+      <main class="col-md-8">
+        <img class="img-fluid rounded-3" src="https://corsi.mentaltoy.com/lezioni/lezione-05/felpa.webp" alt="Felpa in pile nera con mezza cerniera">
+      </main>
+      <aside class="col-md-4">
+        <div class="bg-body-tertiary rounded-3 p-4 h-100">
+          <p class="fs-3 fw-semibold mb-0">71,99 €</p>
+          <p class="text-secondary">IVA inclusa · prima 119,99 €</p>
+          <label class="form-label" for="taglia">Taglia</label>
+          <select class="form-select mb-3" id="taglia">
+            <option>Scegli una taglia</option>
+            <option>XS</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+          </select>
+          <button class="btn btn-dark w-100" type="button">Aggiungi al carrello</button>
+
+          <!-- Consegna e reso -->
+          <ul class="list-group mt-4">
+            <li class="list-group-item py-3">Venduto e spedito da <a class="link-dark fw-bold" href="#">Zolando</a></li>
+            <li class="list-group-item py-3">
+              <svg class="d-block mb-1" width="24" height="24"><use href="#icona-consegna"/></svg>
+              <div class="d-flex flex-wrap justify-content-between column-gap-3 fw-bold">
+                <span>ven 4 dic – lun 7 dic</span>
+                <span>gratuita</span>
+              </div>
+              Consegna standard
+            </li>
+            <li class="list-group-item py-3 d-flex align-items-center gap-2 fw-bold">
+              <svg class="flex-shrink-0" width="24" height="24"><use href="#icona-spedizione"/></svg>
+              Spedizione e reso gratuiti
+            </li>
+            <li class="list-group-item py-3 d-flex align-items-center gap-2 fw-bold">
+              <svg class="flex-shrink-0" width="24" height="24"><use href="#icona-reso"/></svg>
+              30 giorni per restituire il tuo ordine
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Tre box -->
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-body-tertiary rounded-3 p-4 h-100">
+          <h2 class="h5">Dettagli prodotto</h2>
+          <ul class="list-unstyled mb-0">
+            <li><strong>Tipo di sport:</strong> Escursionismo</li>
+            <li><strong>Vita:</strong> Elasticizzata</li>
+            <li><strong>Colletto:</strong> Con cerniera</li>
+            <li><strong>Chiusura:</strong> Cerniera</li>
+            <li><strong>Tasche:</strong> Con cerniera</li>
+            <li><strong>Polsini:</strong> A coste, elasticizzati</li>
+            <li><strong>Fantasia:</strong> Monocromo</li>
+            <li><strong>Dettagli:</strong> Fascia elastica in vita</li>
+            <li><strong>Strati:</strong> 2° strato (isolante) - pile</li>
+            <li><strong>Funzione:</strong> Traspirante</li>
+            <li><strong>Codice articolo:</strong> N8821J003-Q11</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-body-tertiary rounded-3 p-4 h-100">
+          <h2 class="h5">Taglia e fit</h2>
+          <ul class="list-unstyled mb-0">
+            <li><strong>Vestibilità:</strong> Regular</li>
+            <li><strong>Linea:</strong> Diritta</li>
+            <li><strong>Lunghezza:</strong> Lunghezza normale</li>
+            <li><strong>Lunghezza manica:</strong> Lunghe</li>
+            <li><strong>Lunghezza delle maniche:</strong> 68 cm nella taglia S</li>
+            <li><strong>Lunghezza totale:</strong> 59 cm nella taglia S</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="bg-body-tertiary rounded-3 p-4 h-100 d-flex flex-column">
+          <h2 class="h5 mb-3">Cura e composizione</h2>
+          <div class="row g-2 align-items-start flex-grow-1">
+            <div class="col-12 col-lg-5">
+              <dl class="mb-0">
+                <dt class="fw-semibold">Composizione:</dt>
+                <dd class="mb-3">100% poliestere</dd>
+                <dt class="fw-semibold">Materiale:</dt>
+                <dd class="mb-3">Pile</dd>
+                <dt class="fw-semibold">Tecnologia:</dt>
+                <dd class="mb-0">Polartec</dd>
+              </dl>
+            </div>
+            <div class="col-12 col-lg-7 text-center">
+              <img class="fleece-still" src="pile.png" alt="Felpa Nike ACG nera in pile, vista frontale" loading="lazy">
+              <button class="btn btn-link fleece-details-trigger text-secondary p-0 small text-decoration-none" type="button" data-bs-toggle="modal" data-bs-target="#care-composition-modal" aria-controls="care-composition-modal">Clicca qui</button>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2 mt-auto pt-3">
+            <svg class="fleece-wash-icon" role="img" aria-label="Lavaggio in lavatrice a 30 gradi"><use href="#icona-lavaggio"/></svg>
+            <p class="mb-0">Lavare in lavatrice a 30°</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Potrebbe piacerti anche -->
+    <div class="d-flex justify-content-between align-items-end mt-5 mb-3">
+      <h2 class="h4 mb-0">Potrebbe piacerti anche</h2>
+      <a class="link-dark fw-bold" href="#">Vedi di più →</a>
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
+      <div class="col">
+        <img class="img-fluid rounded-3 mb-2" src="https://corsi.mentaltoy.com/lezioni/lezione-06/assets/zolando/giacca-wolf-tree-plus.webp" alt="Giacca in pile nera con cappuccio">
+        <p class="fw-bold mb-0">Nike ACG</p>
+        <p class="mb-1">WOLF TREE PLUS - Giacca in pile - black/summit white</p>
+        <p class="mb-0">149,99 €</p>
+      </div>
+      <div class="col">
+        <div class="position-relative mb-2">
+          <img class="img-fluid rounded-3" src="https://corsi.mentaltoy.com/lezioni/lezione-06/assets/zolando/giacca-extreme-pile.webp" alt="Giacca in pile nera a pelo lungo">
+          <div class="position-absolute bottom-0 start-0 p-2">
+            <span class="badge text-bg-danger">Promo</span>
+          </div>
+        </div>
+        <p class="fw-bold mb-0">The North Face</p>
+        <p class="mb-1">M EXTREME PILE 2 FZ JACKET - Giacca in pile - tnf black</p>
+        <p class="text-danger fw-bold mb-0">da 122,50 €</p>
+        <p class="small text-secondary mb-0">Prezzo standard: <s>175,00 €</s> <span class="text-danger">Fino a -30%</span></p>
+        <p class="small text-secondary mb-0">Ultimo prezzo più basso: <s>148,75 €</s> <span class="text-danger">Fino a -18%</span></p>
+      </div>
+      <div class="col">
+        <div class="position-relative mb-2">
+          <img class="img-fluid rounded-3" src="https://corsi.mentaltoy.com/lezioni/lezione-06/assets/zolando/giacca-nocta.webp" alt="Giacca sportiva nera con collo alto">
+          <div class="position-absolute bottom-0 start-0 p-2">
+            <span class="badge text-bg-light">Tra i più amati</span>
+            <span class="badge text-bg-light">Mix &amp; match</span>
+          </div>
+        </div>
+        <p class="fw-bold mb-0">Nike Sportswear</p>
+        <p class="mb-1">NOCTA - Giacca sportiva - black/white</p>
+        <p class="mb-0">134,99 €</p>
+      </div>
+      <div class="col">
+        <div class="position-relative mb-2">
+          <img class="img-fluid rounded-3" src="https://corsi.mentaltoy.com/lezioni/lezione-06/assets/zolando/felpa-tech-boreas.webp" alt="Felpa nera con cerniera e pantaloni coordinati">
+          <div class="position-absolute bottom-0 start-0 p-2">
+            <span class="badge text-bg-light">Novità</span>
+          </div>
+        </div>
+        <p class="fw-bold mb-0">Nike Sportswear</p>
+        <p class="mb-1">NIKE SPORTSWEAR MEN'S THERMA-FIT FULL-ZIP HOODIE TECH BOREAS - Felpa…</p>
+        <p class="mb-0">174,99 €</p>
+      </div>
+      <div class="col">
+        <div class="position-relative mb-2">
+          <img class="img-fluid rounded-3" src="https://corsi.mentaltoy.com/lezioni/lezione-06/assets/zolando/giacca-a-vento.webp" alt="Giacca a vento nera">
+          <div class="position-absolute bottom-0 start-0 p-2">
+            <span class="badge text-bg-danger">Promo</span>
+            <span class="badge text-bg-light">Mix &amp; match</span>
+          </div>
+        </div>
+        <p class="fw-bold mb-0">Nike Performance</p>
+        <p class="mb-1">Giacca a vento - black</p>
+        <p class="text-danger fw-bold mb-0">da 55,49 €</p>
+        <p class="small text-secondary mb-0">Prezzo medio: <s>84,99 €</s> <span class="text-danger">Fino a -35%</span></p>
+        <p class="small mb-0"><span class="badge rounded-pill text-bg-light border">Plus</span> Consegna veloce</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal fade" id="care-composition-modal" tabindex="-1" aria-labelledby="care-composition-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered care-composition-dialog">
+      <div class="modal-content care-composition-content">
+        <button type="button" class="btn-close care-composition-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+        <div class="modal-body care-composition-body">
+          <div class="row g-4 align-items-stretch">
+            <div class="col-md-6">
+              <div class="care-composition-photo" role="img" aria-label="Dettaglio della texture in pile e del logo Nike ACG"></div>
+            </div>
+            <div class="col-md-6">
+              <div class="care-composition-info">
+                <h2 class="h3" id="care-composition-modal-title">Cura e composizione</h2>
+                <dl>
+                  <dt class="fs-5 fw-semibold">Composizione:</dt>
+                  <dd class="fs-5 mb-3">100% poliestere</dd>
+                  <dt class="fs-5 fw-semibold">Materiale:</dt>
+                  <dd class="fs-5 mb-3">Pile</dd>
+                  <dt class="fs-5 fw-semibold">Tecnologia:</dt>
+                  <dd class="fs-5 mb-0">Polartec</dd>
+                </dl>
+                <div class="d-flex align-items-center gap-2 mt-auto pt-4">
+                  <svg class="fleece-wash-icon" role="img" aria-label="Lavaggio in lavatrice a 30 gradi"><use href="#icona-lavaggio"/></svg>
+                  <p class="fs-5 mb-0">Lavare in lavatrice a 30°</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Icone: i disegni richiamati sopra con <use> -->
+  <svg class="d-none">
+    <symbol id="icona-account" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="20" cy="11" r="7"/>
+      <path d="M5.5 34c3.4-7.4 8.2-11 14.5-11s11.1 3.6 14.5 11"/>
+    </symbol>
+    <symbol id="icona-cuore" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 34 6.4 21C-1 13.8 9.2 2.1 17.4 8.2L20 10.6l2.6-2.4C30.8 2.1 41 13.8 33.6 21L20 34Z"/>
+    </symbol>
+    <symbol id="icona-carrello" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 14h24l2 19H6l2-19Z"/>
+      <path d="M14 16V10a6 6 0 0 1 12 0v6"/>
+    </symbol>
+    <symbol id="icona-lavaggio" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 5 4 23h26l4-23M4 8c5-2 8 2 13 0s8-2 13 0 5 0 6 0"/>
+      <text x="20" y="23" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="system-ui, sans-serif">30°</text>
+    </symbol>
+    <symbol id="icona-consegna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+      <path d="M4.25 16.25h-2.5V4.5h13v11.75M8.25 16.25h8M20.25 16.25h2v-5L19 8h-4.25"/>
+      <circle cx="6.25" cy="17.25" r="2.25"/>
+      <circle cx="18.25" cy="17.25" r="2.25"/>
+    </symbol>
+    <symbol id="icona-spedizione" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.5 10.25v-2l1.9-5.1q.5-1.4 2-1.4h12.4q1.5 0 2 1.4l1.95 5.1V20.5q0 1.75-1.75 1.75H4.25q-1.75 0-1.75-1.75v-1"/>
+      <path d="M2.5 8.25h20.25M10.6 1.75 8.85 8.25v6.25l3.75-1.75 3.75 1.75V8.25L14.6 1.75M1 13.25h4.5M1 16.25h4.5"/>
+    </symbol>
+    <symbol id="icona-reso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5.5 1l-4 4 4 4M1.5 5h13a8 8 0 0 1 0 16H3"/>
+    </symbol>
+  </svg>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>
